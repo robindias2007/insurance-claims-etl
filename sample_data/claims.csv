@@ -1,0 +1,11 @@
+claim_id,policy_id,claim_date,claim_type,claim_amount,status,region
+1001,5001,2025-01-15,Accident,4500.00,approved,London
+1002,5002,2025-01-18,Theft,12000.00,paid,North West
+1003,5003,2025-02-01,Windscreen,350.00,paid,South East
+1004,5001,2025-02-10,Third Party,8200.00,open,London
+1005,5004,2025-02-14,Fire,25000.00,under_review,Midlands
+1006,5005,2025-03-01,Accident,3100.00,rejected,Wales
+1007,5006,2025-03-05,Vandalism,1800.00,approved,Scotland
+1008,5002,2025-03-12,Accident,6700.00,paid,North West
+1009,5007,2025-03-20,Theft,9500.00,open,North East
+1010,5008,2025-04-01,Windscreen,275.00,paid,South West

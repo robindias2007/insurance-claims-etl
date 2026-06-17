@@ -1,0 +1,51 @@
+version: 2
+
+sources:
+  - name: staging
+    schema: staging
+    tables:
+      - name: raw_policies
+      - name: raw_claims
+      - name: raw_payments
+
+models:
+  - name: stg_policies
+    columns:
+      - name: policy_id
+        tests:
+          - unique
+          - not_null
+      - name: policy_type
+        tests:
+          - accepted_values:
+              values: ['Motor', 'Home', 'Travel', 'Pet', 'Life']
+
+  - name: stg_claims
+    columns:
+      - name: claim_id
+        tests:
+          - unique
+          - not_null
+      - name: policy_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_policies')
+              field: policy_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['open', 'approved', 'paid', 'rejected', 'under_review']
+
+  - name: stg_payments
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: claim_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_claims')
+              field: claim_id
